@@ -1,0 +1,139 @@
+/* ============================================
+   HR Checklist Form Styles
+   ============================================ */
+
+/* Progress Bar */
+.checklist-form-progress {
+    height: 30px;
+}
+
+/* Progress Bar Dynamic Width - handled inline due to dynamic value */
+
+/* Table Column Widths */
+.checklist-table-sr-no {
+    width: 50px;
+}
+
+.checklist-table-page-no {
+    width: 100px;
+}
+
+.checklist-table-remarks {
+    width: 150px;
+}
+
+/* Print Preview Styles */
+.checklist-print-container {
+    background: white;
+    padding: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.checklist-print-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.checklist-print-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.checklist-print-subtitle {
+    margin: 0 0 10px 0;
+    font-size: 11px;
+}
+
+.checklist-print-box {
+    border: 2px solid #000;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.checklist-print-box-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.checklist-employee-info {
+    margin-bottom: 20px;
+}
+
+/* Print Table */
+.checklist-print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.checklist-print-table th,
+.checklist-print-table td {
+    border: 1px solid #000;
+    padding: 8px;
+}
+
+.checklist-print-table th {
+    text-align: center;
+}
+
+.checklist-print-table-center {
+    text-align: center;
+}
+
+.checklist-print-remarks-text {
+    font-size: 10px;
+}
+
+.checklist-print-footer {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* --- Added Print Logic from JSX --- */
+
+/* Printable Area Base Style (Hidden by default, shown in print) */
+#hr-checklist-print {
+    display: none;
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #000000;
+}
+
+/* Print Media Query */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    
+    #hr-checklist-print,
+    #hr-checklist-print * {
+        visibility: visible;
+    }
+
+    #hr-checklist-print {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 210mm; 
+        min-height: 297mm;
+        margin: 0;
+        padding: 20mm;
+        display: block !important;
+    }
+
+    /* Hide UI Elements */
+    .d-flex.justify-content-between.mb-4,
+    .card.mb-4,
+    .btn,
+    .navbar, 
+    .sidebar,
+    .gov-form > div:not(#hr-checklist-print) {
+        display: none !important;
+    }
+}

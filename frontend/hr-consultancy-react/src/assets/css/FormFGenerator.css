@@ -1,0 +1,127 @@
+/* Reuse existing styles + Form F specifics */
+@import url('https://fonts.googleapis.com/css2?family=Times+New+Roman:wght@400;700&display=swap');
+
+/* Main Page Container */
+.form-f-container {
+    overflow-x: hidden;
+}
+
+/* Sticky Control Panel */
+.form-f-control-panel {
+    top: 80px;
+    z-index: 10;
+}
+
+/* Document Preview Base Styles */
+.preview-area-bg {
+    display: block;
+    text-align: center;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.print-centered-container {
+     display: inline-block;
+     text-align: left;
+}
+
+.a4-document-preview {
+    width: 210mm;
+    min-height: 297mm; /* Changed from fixed height to min-height */
+    height: auto;      /* Allow growth */
+    background: white;
+    padding: 10mm 15mm;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    color: black;
+    margin-bottom: 2rem;
+    position: relative;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11pt;
+    line-height: 1.4;
+}
+
+/* Page 2 specific overriding if needed, though general class is fine */
+.a4-document-preview.page-2 {
+    line-height: 1.6;
+}
+
+.govt-double-border {
+    border: 2px solid black;
+    min-height: 100%; /* Grow with content */
+    height: auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box; /* Ensure padding doesn't break width */
+}
+
+/* Text Wrapping Rules */
+.govt-double-border * {
+    overflow-wrap: break-word; /* Prevents overflow */
+    word-wrap: break-word;     /* Legacy support */
+    word-break: break-word;    /* Force break if needed */
+    white-space: normal;       /* Ensure wrapping */
+}
+
+/* Specific override for inputs/spans that mimic lines */
+.fw-bold.border-bottom {
+    display: inline; /* Keep inline flow */
+    white-space: normal; /* Allow wrap inside the line if it's very long */
+}
+
+/* Table Styles */
+.nominee-table-text {
+    font-size: 10pt;
+}
+
+.nominee-row-height {
+    height: 40px;
+}
+
+/* Signature Block width */
+.signature-block-width {
+    width: 250px;
+}
+
+/* Print Styles */
+@media print {
+    @page {
+        size: A4;
+        margin: 0; /* Remove browser margins to fix blank page & headers */
+    }
+    body * {
+        visibility: hidden;
+    }
+    #printArea, #printArea * {
+        visibility: visible;
+    }
+    #printArea {
+        position: absolute; /* Absolute positioning to ensure it starts at 0,0 */
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+    
+    .page-break {
+        page-break-after: always;
+    }
+
+    .a4-document-preview {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        min-height: 297mm;
+        height: auto;
+        padding: 10mm 15mm; /* Restore internal padding for looks */
+        margin: 0; /* No external margin */
+        overflow: visible;
+    }
+    
+    .govt-double-border {
+         border: 2px solid black !important;
+         height: auto !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}

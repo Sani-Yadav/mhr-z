@@ -1,0 +1,220 @@
+@import url('index-animations.css');
+
+
+/* Global Styles for MAHIMA HR CONSULTANCY */
+:root {
+    --brand-blue: #0056b3; /* Royal Blue */
+    --brand-light-blue: #e3f2fd;
+    --brand-grey: #f8f9fa;
+    --text-dark: #333333;
+    --text-muted: #6c757d;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --card-hover-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--brand-grey);
+    color: var(--text-dark);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    /* color: #ebf0f6 !important; */
+    font-weight: 600;
+}
+
+.text-brand {
+    color: var(--brand-blue) !important;
+}
+
+.text-primary {
+    --bs-text-opacity: 1;
+    /* color: rgb(235 237 240 / 99%) !important; */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #0d67d4 !important;
+    font-weight: 600;
+}
+
+button.btn.btn-outline-secondary {
+    color: rgb(235 237 240 / 99%);
+}
+
+.text-muted {
+    --bs-text-opacity: 1;
+    /* color: rgb(221 225 228 / 75%) !important; */
+}
+
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--brand-blue);
+    border-color: var(--brand-blue);
+    transition: all var(--transition-speed) ease;
+}
+
+.btn-primary:hover {
+    background-color: #004494;
+    border-color: #004494;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 86, 179, 0.3);
+}
+
+.btn-outline-primary {
+    color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--brand-blue);
+    color: #fff;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    background-color: #fff;
+    margin-bottom: 20px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-weight: 600;
+    padding: 1.25rem;
+}
+
+/* Form Controls */
+.form-control {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ced4da;
+}
+
+.form-control:focus {
+    border-color: var(--brand-blue);
+    box-shadow: 0 0 0 0.25rem rgba(0, 86, 179, 0.25);
+}
+
+/* Navbar */
+.navbar {
+    background: rgb(12 233 238 / 74%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--brand-blue) !important;
+    font-size: 1.5rem;
+}
+
+.navbar-brand span {
+    font-weight: 300;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: block;
+    line-height: 1;
+}
+
+/* Mobile Navbar Improvements */
+.navbar-toggler {
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    padding: 0.4rem 0.6rem;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.3);
+}
+
+.navbar-collapse {
+    background-color: transparent;
+}
+
+@media (max-width: 767px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    #navbarMobileMenu .nav-link {
+        font-size: 0.95rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    #navbarMobileMenu .nav-link:last-child {
+        border-bottom: none;
+    }
+    
+    #navbarMobileMenu .nav-link:hover {
+        background-color: #f8f9fa;
+    }
+}
+
+/* Footer */
+footer {
+    background-color: #fff;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding: 2rem 0;
+    margin-top: auto;
+}
+
+/* Utilities */
+.bg-gradient-primary {
+    background: linear-gradient(45deg, var(--brand-blue), #007bff);
+}
+
+.shadow-soft {
+    box-shadow: var(--card-shadow) !important;
+}
+
+.rounded-xl {
+    border-radius: 1rem !important;
+}
+
+
+.fw-bold {
+    font-weight: 700 !important;
+    color: #0e32d3;
+}
+button.btn.btn-primary.shadow-sm.fw-bold.text-nowrap.flex-shrink-0 {
+    color: #fff;
+}
+button.btn.btn-primary.fw-bold {
+    color: #fff;
+}
+
+
+input.border-start-0.bg-light.form-control {
+    color: inherit;
+}
+
+[data-theme="dark"] .bg-light {
+    background-color: #edf0f6 !important;
+}
+
+.form-control::placeholder {
+    color: #6c757d !important;
+    opacity: 1;
+}
+[data-theme="dark"] .bg-light {
+    background-color: var(--bg-secondary) !important;
+    color: #fff;
+}
+
+.text-muted {
+    --bs-text-opacity: 1;
+    color: white;
+}
+button.btn.btn-outline-secondary {
+    color: #3910faa8;
+}

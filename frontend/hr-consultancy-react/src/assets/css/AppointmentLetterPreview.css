@@ -1,0 +1,146 @@
+/* Main Container for A4 Page */
+.appointment-a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 20mm;
+    background-color: #ffffff;
+    border: 3px solid #000000;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #000000;
+}
+
+/* Title Section */
+.appointment-title-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.appointment-main-heading {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+    text-decoration: underline;
+}
+
+/* Personal Info Section */
+.personal-info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.personal-details-col {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.applicant-photo-box {
+    width: 80px;
+    height: 100px;
+    border: 2px solid #000000;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #666;
+    overflow: hidden;
+}
+
+.applicant-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Utility Class for Single Line Text with Ellipsis */
+.single-line-row {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 10px;
+}
+/* Reusing single-line-row functionality but allowing overriding margin if needed specific classes */
+
+.info-section-group {
+    margin-bottom: 15px;
+}
+
+/* Questionnaire Section */
+.questionnaire-container {
+    margin-left: 15px;
+    margin-top: 10px;
+}
+
+.questionnaire-item {
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.questionnaire-sub-item {
+    margin-bottom: 8px;
+    margin-left: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Declaration Text */
+.declaration-section {
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.declaration-paragraph {
+    margin-bottom: 10px;
+}
+
+/* Signature Section */
+.signature-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.signature-block-right {
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.signature-placeholder {
+    display: inline-block;
+    min-width: 150px;
+    border-bottom: 1px solid #000;
+    text-align: center;
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    
+    #appointment-letter-preview,
+    #appointment-letter-preview * {
+        visibility: visible;
+    }
+    
+    #appointment-letter-preview {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 210mm;
+        margin: 0;
+        padding: 20mm;
+    }
+    
+    .d-flex.justify-content-between.mb-4 {
+        display: none !important;
+    }
+}

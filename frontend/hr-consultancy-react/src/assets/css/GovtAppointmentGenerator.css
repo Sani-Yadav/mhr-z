@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700;800&display=swap');
+
+.gov-generator-page {
+    font-family: 'Noto Serif Devanagari', serif;
+    min-height: 100vh;
+    background: #f1f3f6;
+    color: #333;
+}
+
+.preview-area-bg {
+    display: block;
+    text-align: center;
+    overflow-x: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.print-centered-container {
+    display: inline-block;
+    text-align: left;
+}
+
+.page-spacer {
+    height: 30px;
+    width: 100%;
+}
+
+/* --- Default Screen Styles (Browser Preview) --- */
+.a4-document-preview {
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    padding: 15mm;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    color: black;
+    margin-bottom: 20px;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden; /* Only hide on screen if content spills slightly */
+}
+
+.govt-double-border {
+    border: 4px double black;
+    height: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.letter-company-name {
+    font-size: 22pt;
+    font-weight: 800;
+    margin-bottom: 2px;
+    color: black;
+}
+
+.letter-company-address {
+    font-size: 9.5pt;
+    margin-bottom: 10px;
+    color: black;
+}
+
+.hr-black {
+    border: none;
+    border-top: 1.5px solid black;
+    opacity: 1;
+    margin: 0;
+}
+
+.label-hindi { min-width: 110px; font-size: 11pt; }
+.separator { min-width: 20px; }
+.address-box { max-width: 440px; display: inline-block; font-size: 11pt; line-height: 1.4; }
+.subject-text { font-size: 15pt; }
+.condition-text { text-align: justify; line-height: 1.5; font-size: 10.5pt; }
+.salary-table { width: 100%; border-collapse: collapse; }
+.salary-table th { border: 1px solid black !important; padding: 8px; font-size: 11pt; }
+.salary-table td { border: 1px solid black !important; padding: 8px; font-size: 11pt; }
+
+/* Badge for sidebar */
+.bg-primary-soft { background-color: #e7f1ff; color: #0d6efd; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; }
+.bg-danger-soft { background-color: #ffe5e5; color: #dc3545; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; }
+
+/* --- High Precision Print Styles --- */
+@media print {
+    @page {
+        size: A4;
+        margin: 0; /* Let our CSS handle the margins */
+    }
+    html, body {
+        background: white;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto;
+        width: 210mm;
+    }
+    body * {
+        visibility: hidden;
+    }
+    #printArea, #printArea * {
+        visibility: visible;
+    }
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 210mm;
+        display: block !important;
+    }
+    .a4-document-preview {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 10mm !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        page-break-after: always !important;
+        page-break-inside: avoid !important;
+        display: block !important;
+        box-sizing: border-box !important;
+        visibility: visible !important;
+        overflow: visible !important; /* CRITICAL: Allow printing all pages */
+    }
+    .a4-document-preview:last-child {
+        page-break-after: avoid !important;
+    }
+    .govt-double-border {
+        border: 2.5px double black !important;
+        padding: 15mm !important;
+        height: calc(297mm - 20mm) !important; /* Perfect A4 inner height */
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .salary-table th {
+        background-color: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* --- Refactored Semantic Classes --- */
+
+/* Main page wrapper to prevent horizontal scroll */
+.appointment-generator-container {
+    overflow-x: hidden;
+}
+
+/* Sticky sidebar panel for search and controls */
+.sidebar-control-panel {
+    top: 20px;
+    z-index: 10;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Spacer between document pages in preview mode */
+.document-page-separator {
+    height: 30px;
+}
+
+/* Salary table header row styling */
+.salary-structure-header-row {
+    background-color: #f2f2f2;
+}
+
+/* Salary table column width distribution */
+.salary-structure-col {
+    width: 25%;
+}
+
+/* --- Print Overrides (Moved from internal style tag) --- */
+
+
+@media print {
+    .col-lg-8 {
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .gov-generator-page {
+        background: white !important;
+    }
+    
+    .preview-area-bg {
+        padding: 0 !important;
+    }
+    
+    .a4-document-preview {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        page-break-after: always;
+    }
+}

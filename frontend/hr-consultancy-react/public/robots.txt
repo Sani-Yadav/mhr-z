@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mahimaconsultancy.com/sitemap.xml

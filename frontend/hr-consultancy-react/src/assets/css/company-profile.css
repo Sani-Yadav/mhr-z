@@ -1,0 +1,405 @@
+/* Company Profile Premium SaaS Styles - v2 */
+
+/* Variables for theme consistency */
+:root {
+    --cp-primary: #4f46e5; /* Indigo 600 */
+    --cp-primary-hover: #4338ca; /* Indigo 700 */
+    --cp-secondary: #0ea5e9; /* Sky 500 */
+    --cp-success: #10b981; /* Emerald 500 */
+    --cp-warning: #f59e0b; /* Amber 500 */
+    --cp-bg-gradient: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+    --cp-card-bg: rgba(255, 255, 255, 0.85);
+    --cp-glass-border: 1px solid rgba(255, 255, 255, 0.6);
+    --cp-shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --cp-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    --cp-text-main: #1e293b; /* Slate 800 */
+    --cp-text-muted: #64748b; /* Slate 500 */
+}
+
+/* Page Container with animated background mesh */
+.company-profile-page {
+    position: relative;
+    min-height: 100vh;
+    background: var(--cp-bg-gradient);
+    overflow-x: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--cp-text-main);
+    padding-bottom: 4rem;
+}
+
+/* Abstract Background Shapes */
+.company-profile-page::before,
+.company-profile-page::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    opacity: 0.6;
+    animation: floatBlob 10s infinite alternate ease-in-out;
+}
+
+.company-profile-page::before {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.15), rgba(79, 70, 229, 0));
+    top: -100px;
+    right: -100px;
+}
+
+.company-profile-page::after {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.15), rgba(14, 165, 233, 0));
+    bottom: 50px;
+    left: -50px;
+    animation-delay: -5s;
+}
+
+@keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 50px) scale(1.1); }
+}
+
+/* Container Content Z-Index */
+.cp-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Section */
+.cp-header {
+    margin-top: 0;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 991px) {
+    .cp-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* ============================================================
+   Mobile Responsiveness section
+   ============================================================ */
+@media (max-width: 576px) {
+    .cp-container {
+        padding: 1.5rem 0.5rem !important;
+    }
+
+    .cp-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .cp-subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .cp-logo-placeholder {
+        width: 80px;
+        height: 80px;
+    }
+
+    .cp-logo-placeholder i {
+        font-size: 1.8rem;
+    }
+
+    .cp-card-header {
+        padding: 1rem;
+    }
+
+    .cp-card-header .cp-card-title {
+        font-size: 0.95rem;
+    }
+
+    .cp-card-body {
+        padding: 1rem !important;
+    }
+
+    .cp-label {
+        font-size: 0.8rem;
+    }
+
+    .cp-input {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .cp-btn {
+        width: 100%;
+        padding: 0.7rem;
+    }
+    
+    .security-card {
+        margin-top: 1rem;
+    }
+
+    /* Modal responsiveness */
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+}
+
+.cp-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--cp-text-main);
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .cp-title {
+        font-size: 1.5rem;
+    }
+}
+
+.cp-subtitle {
+    color: var(--cp-text-muted);
+    font-size: 1rem;
+    max-width: 600px;
+    margin-top: 10px; /* Reduced from 31px for better flow */
+}
+
+@media (max-width: 991px) {
+    .cp-subtitle {
+        margin: 10px auto 0;
+    }
+}
+
+/* Glassmorphism Cards */
+.cp-card {
+    background: var(--cp-card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: var(--cp-glass-border);
+    border-radius: 24px;
+    box-shadow: var(--cp-shadow-lg);
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+}
+
+.cp-card:hover {
+    transform: translateY(-4px);
+}
+
+.cp-card-header {
+    padding: 1rem 1.5rem; /* Reduced padding */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.cp-card-body {
+    padding: 1.5rem; /* Reduced padding */
+}
+
+/* Compact Inputs */
+.cp-input {
+    width: 100%;
+    padding: 0.6rem 0.9rem; /* Slightly smaller inputs */
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--cp-text-main);
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px; /* Slightly tighter radius */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* User's custom margin adjustment - Responsive */
+.cp-container {
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .cp-container.px-4.py-5.container-fluid {
+        margin-top: 0;
+        padding: 1.5rem 1rem !important;
+    }
+}
+
+.cp-input:focus {
+    outline: none;
+    border-color: var(--cp-primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    background-color: #ffffff;
+}
+
+.cp-input:disabled {
+    background-color: #f8fafc;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.cp-input::placeholder {
+    color: #cbd5e1;
+}
+
+/* Buttons */
+.cp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    gap: 0.5rem;
+}
+
+.cp-btn-primary {
+    background: linear-gradient(135deg, var(--cp-primary) 0%, var(--cp-primary-hover) 100%);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+}
+
+.cp-btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+}
+
+.cp-btn-primary:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.cp-btn-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.2);
+}
+
+.cp-btn-warning:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.3);
+}
+
+.cp-btn-success {
+    background: linear-gradient(135deg, var(--cp-success) 0%, #059669 100%);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+}
+
+.cp-btn-success:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+}
+
+/* Statutory Highlight Box */
+.statutory-highlight {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    position: relative;
+}
+
+.statutory-badge {
+    position: absolute;
+    top: -12px;
+    left: 1.5rem;
+    background: var(--cp-text-main);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+/* Animations */
+.fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo Placeholder */
+.cp-logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.cp-logo-placeholder {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #e0e7ff 0%, #fae8ff 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--cp-primary);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border: 4px solid white;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 576px) {
+    .cp-logo-placeholder {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+}
+
+/* Security Card specific highlight */
+.cp-card.security-card {
+    border-top: 4px solid var(--cp-warning);
+}
+
+.cp-card.security-card .cp-card-icon {
+    background: #fffbeb;
+    color: #b45309;
+}
+
+/* Compact layout for Admin Settings so it fits without extra scroll */
+.security-settings-compact .cp-input {
+    padding: 0.52rem 0.85rem;
+}
+
+.security-settings-compact .compact-note-box p {
+    font-size: 0.78rem;
+}
+
+/* Form Spacing enhancements */
+.cp-form-row {
+    margin-bottom: 1.5rem;
+}
+
+/* Refactored Inline Styles */
+.loading-spinner-lg { width: 3rem; height: 3rem; }
+.cp-logo-interaction { cursor: pointer; overflow: hidden; }
+.cp-logo-img { width: 100%; height: 100%; object-fit: cover; }
+.cp-logo-overlay {
+    top: 0; left: 0;
+    background: rgba(0,0,0,0.1);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.cp-logo-placeholder:hover .cp-logo-overlay { opacity: 1; }

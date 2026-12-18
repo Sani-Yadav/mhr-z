@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700;800&display=swap');
+
+/* Main Container */
+.form11-page-container {
+    overflow-x: hidden;
+}
+
+/* Sticky Sidebar Panel */
+.form11-sticky-panel {
+    top: 80px;
+    z-index: 10;
+}
+
+/* Custom Colors */
+.text-teal {
+    color: #0d9488;
+}
+
+.btn-teal {
+    background: #0d9488;
+    color: white;
+}
+
+.btn-teal:hover {
+    background: #0b786f;
+    color: white;
+}
+
+/* Typography */
+.font-times-roman {
+    font-family: "Times New Roman", Times, serif;
+}
+
+.form11-body-text {
+    font-size: 11pt;
+    line-height: 1.8;
+}
+
+/* Custom Borders */
+.hr-black {
+    border-top: 1px solid black;
+    opacity: 1;
+}
+
+.hr-double {
+    border-top: 4px double #999;
+    opacity: 1;
+}
+
+.hr-double-thick {
+    border-top: 4px double #ccc;
+    opacity: 1;
+}
+
+.govt-double-border {
+    border: 2px solid black;
+    height: 100%;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Preview Area */
+.preview-area-bg {
+    display: block;
+    text-align: center;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.print-centered-container {
+    display: inline-block;
+    text-align: left;
+}
+
+.a4-document-preview {
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    padding: 10mm 15mm;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    color: black;
+}
+
+/* Print Styles */
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+    
+    body * {
+        visibility: hidden;
+    }
+    
+    #printArea, #printArea * {
+        visibility: visible;
+    }
+    
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        visibility: visible;
+        display: block !important;
+        background: white;
+    }
+    
+    .a4-document-preview {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        padding: 10mm 15mm !important; 
+    }
+    
+    .govt-double-border {
+         border: 2px solid black !important;
+         min-height: 95vh;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+}

@@ -1,0 +1,237 @@
+:root {
+    --doc-card-bg: linear-gradient(145deg, var(--bs-form-valid-border-color) 0%, #f8fafc 100%);
+    --doc-card-border: #e2e8f0;
+    --doc-primary: var(--bs-pink);
+    --doc-primary-light: #eef2ff;
+    --doc-info: #0ea5e9;
+    --doc-info-light: #e0f2fe;
+    --doc-danger: #dc2626;  /* Red */
+    --doc-secondary: #7e22ce; /* Purple */
+    --doc-teal: #0d9488; /* Teal */
+}
+ 
+.admin-appointment-page {
+    padding-bottom: 2rem;
+}
+
+/* Document Card Styling */
+.doc-card {
+    background: var(--doc-card-bg);
+    border: 1px solid var(--doc-card-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    height: 100%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.doc-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    transition: background 0.3s ease;
+}
+
+.doc-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: var(--doc-primary);
+    background: #ffffff;
+}
+
+.doc-card:hover::before {
+    background: var(--doc-primary);
+}
+
+/* Icon Styling */
+.doc-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.doc-icon-wrapper.primary {
+    background-color: #eef2ff;
+    color: #4f46e5; /* Indigo */
+}
+
+.doc-icon-wrapper.info {
+    background-color: #e0f2fe;
+    color: #0284c7; /* Sky Blue */
+}
+
+.doc-icon-wrapper.success {
+    background-color: #dcfce7;
+    color: #16a34a; /* Green */
+}
+
+.doc-icon-wrapper.warning {
+    background-color: #fef3c7;
+    color: #d97706; /* Amber */
+}
+
+.doc-icon-wrapper.danger {
+    background-color: #fee2e2;
+    color: #dc2626; /* Red */
+}
+
+.doc-icon-wrapper.secondary, .doc-icon-wrapper.purple {
+    background-color: #f3e8ff;
+    color: #7e22ce; /* Purple */
+}
+
+.doc-icon-wrapper.teal {
+    background-color: #ccfbf1;
+    color: #0d9488; /* Teal */
+}
+
+.doc-icon-wrapper.orange {
+    background-color: #fff7ed;
+    color: #fd7e14;
+}
+
+.doc-card:hover .doc-icon-wrapper.primary {
+    background-color: #4f46e5;
+    color: white;
+}
+
+.doc-card:hover .doc-icon-wrapper.info {
+    background-color: #0284c7;
+    color: white;
+}
+
+.doc-card:hover .doc-icon-wrapper.success {
+    background-color: #16a34a;
+    color: white;
+}
+
+.doc-card:hover .doc-icon-wrapper.warning {
+    background-color: #d97706;
+    color: white;
+}
+
+.doc-card:hover .doc-icon-wrapper.danger {
+    background-color: #dc2626;
+    color: white;
+}
+
+.doc-card:hover .doc-icon-wrapper.secondary, .doc-card:hover .doc-icon-wrapper.purple {
+    background-color: #7e22ce;
+    color: white;
+}
+
+.doc-card:hover .doc-icon-wrapper.teal {
+    background-color: #0d9488;
+    color: white;
+}
+
+.doc-card:hover .doc-icon-wrapper.orange {
+    background-color: #fd7e14;
+    color: white;
+}
+
+/* Content Styling */
+.doc-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.doc-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.doc-desc {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+    flex-grow: 1; /* Pushes button to bottom */
+}
+
+/* Dashed Card for Future Additions */
+.doc-card.dashed {
+    background: transparent;
+    border: 2px dashed #cbd5e1;
+    cursor: default;
+    box-shadow: none;
+}
+
+.doc-card.dashed:hover {
+    transform: none;
+    border-color: var(--doc-primary);
+    background: #f8fafc;
+}
+
+/* Table Avatar Styles */
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.bg-primary-soft { background-color: #e0e7ff; }
+.bg-warning-soft { background-color: #fef3c7; }
+.bg-info-soft { background-color: #e0f2fe; }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .doc-card {
+        padding: 1.25rem;
+    }
+}
+
+/* New Utility Classes */
+.universal-search-input {
+    max-width: 250px;
+}
+
+.table-search-input {
+    max-width: 260px;
+}
+
+.btn-purple {
+    background-color: #7e22ce !important;
+    color: white !important;
+}
+
+.btn-teal {
+    background-color: #0d9488 !important;
+    color: white !important;
+}
+
+.btn-indigo {
+    background-color: #6366f1 !important;
+    color: white !important;
+}
+
+.btn-orange {
+    background-color: #fd7e14 !important;
+    color: white !important;
+}
+
+.btn-white {
+    background-color: #fff;
+}

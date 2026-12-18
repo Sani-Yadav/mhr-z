@@ -1,0 +1,28 @@
+/* ============================================
+   Register Page Styles
+   ============================================ */
+
+/* Page Background */
+.register-page-bg {
+    background: var(--section-bg-alt);
+}
+
+/* Footer Text */
+.register-footer-text {
+    color: #64748b;
+}
+
+.register-footer-link {
+    color: inherit;
+}
+
+/* Register page subtitle visible in light and dark modes */
+.register-subtitle {
+    color: var(--bs-secondary-color);
+    opacity: 0.85;
+    margin-bottom: 0;
+}
+
+[data-theme="dark"] .register-subtitle {
+    color: var(--text-secondary) !important;
+}

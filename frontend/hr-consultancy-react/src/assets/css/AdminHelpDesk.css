@@ -1,0 +1,77 @@
+/* AdminHelpDesk.css */
+
+.badge-resolved {
+    background-color: #10b981 !important;
+    color: white !important;
+}
+
+.btn-mark-resolved {
+    background-color: #10b981 !important;
+    border-color: #10b981 !important;
+    color: white !important;
+}
+
+.btn-status-resolved {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    color: #10b981 !important;
+    border: 1px solid #10b981 !important;
+}
+
+.helpdesk-pagination {
+    gap: 1rem;
+}
+
+.helpdesk-pagination-btn {
+    min-width: 118px;
+    border: 1px solid #1d4ed8 !important;
+    background-color: #eff6ff !important;
+    color: #1d4ed8 !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease;
+}
+
+.helpdesk-pagination-btn:hover:not(:disabled),
+.helpdesk-pagination-btn:focus:not(:disabled) {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    border-color: #1d4ed8 !important;
+}
+
+.helpdesk-pagination-btn:disabled {
+    background-color: #f3f4f6 !important;
+    color: #9ca3af !important;
+    border-color: #d1d5db !important;
+    opacity: 1 !important;
+}
+
+.helpdesk-pagination-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    background-color: #eef2ff;
+    color: #1e3a8a;
+}
+
+@media (max-width: 768px) {
+    .helpdesk-pagination {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+
+    .helpdesk-pagination .d-flex.align-items-center.gap-2 {
+        justify-content: space-between;
+    }
+
+    .helpdesk-pagination-btn {
+        min-width: 0;
+    }
+
+    .helpdesk-pagination-page {
+        flex: 1;
+    }
+}

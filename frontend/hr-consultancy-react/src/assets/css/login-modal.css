@@ -1,0 +1,165 @@
+/* ============================================
+   Login Modal Styles
+   ============================================ */
+
+/* Modal Backdrop Blur */
+.blur-backdrop {
+    backdrop-filter: blur(8px);
+    background-color: rgba(15, 23, 42, 0.4) !important;
+}
+
+/* Decorative Elements */
+.login-modal-glow-top {
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, rgba(99, 102, 241, 0) 70%);
+    border-radius: 50%;
+    filter: blur(30px);
+    z-index: 0;
+}
+
+.login-modal-glow-bottom {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, rgba(236, 72, 153, 0) 70%);
+    border-radius: 50%;
+    filter: blur(30px);
+    z-index: 0;
+}
+
+/* Modal Card */
+.login-modal-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    z-index: 1;
+}
+
+/* Logo Container */
+.login-modal-logo-wrapper {
+    transition: transform 0.3s ease;
+}
+
+.login-modal-logo-container {
+    padding: 0.4rem;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: inline-block;
+}
+
+/* Welcome Title */
+.login-modal-title {
+    letter-spacing: -0.5px;
+    font-size: 1.4rem;
+}
+
+html:not([data-theme="dark"]) .login-modal-card .text-white,
+html:not([data-theme="dark"]) .login-modal-card .text-white-50 {
+    color: #1e293b !important;
+}
+    
+html:not([data-theme="dark"]) .login-modal-card .form-label {
+    color: #0f172a !important;
+}
+
+/* Input Groups */
+.login-modal-input-group {
+    background: white;
+}
+
+.login-modal-input-no-shadow {
+    box-shadow: none;
+}
+
+.login-modal-password-toggle {
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    padding: 0;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.login-modal-password-toggle:hover {
+    color: #1d4ed8;
+}
+
+.login-modal-password-toggle:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    border-radius: 6px;
+}
+
+/* Form Text */
+.login-modal-form-text {
+    font-size: 10px;
+}
+
+/* Submit Button */
+.btn-magical-auth {
+    background: linear-gradient(to right, #4f46e5, #7c3aed);
+    border: none;
+    border-radius: 16px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 15px -10px rgba(79, 70, 229, 0.4);
+    color: white;
+}
+
+.btn-magical-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px -10px rgba(79, 70, 229, 0.6) !important;
+    background: linear-gradient(to right, #4338ca, #6d28d9) !important;
+}
+
+.btn-auth-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+}
+
+.btn-auth-secondary:hover {
+    transform: translateY(-2px);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.48);
+    background: rgba(255, 255, 255, 0.14);
+}
+
+html:not([data-theme="dark"]) .btn-auth-secondary {
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.18);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+html:not([data-theme="dark"]) .btn-auth-secondary:hover {
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.28);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Footer Text */
+.login-modal-footer-text {
+    color: #64748b;
+}
+
+.login-modal-footer-link {
+    color: inherit;
+}

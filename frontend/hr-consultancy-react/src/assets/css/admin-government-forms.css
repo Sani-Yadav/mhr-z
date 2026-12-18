@@ -1,0 +1,94 @@
+.gov-section{
+  border: 2px solid #111827;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 6px;
+  max-width: 900px;
+  margin: 0 auto 1.5rem auto;
+}
+
+.gov-section .gov-header{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  border-bottom:1px solid #e5e7eb;
+  padding-bottom:0.75rem;
+  margin-bottom:1rem;
+}
+
+.gov-emblem{
+  width:56px;
+  height:56px;
+  border-radius:6px;
+  background:#f3f4f6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#111827;
+  font-size:1.25rem;
+  border:1px solid #e5e7eb;
+}
+
+.gov-title{
+  font-size:1.15rem;
+  font-weight:700;
+  color:#111827;
+}
+
+.gov-sub{
+  font-size:0.95rem;
+  color:#374151;
+}
+
+.gov-actions{
+  display:flex;
+  gap:1rem;
+  margin-top:1rem;
+}
+
+.gov-action-btn{
+  flex:1 1 50%;
+  padding:0.85rem 1rem;
+  border:1px solid #111827;
+  background: transparent;
+  color:#111827;
+  text-align:center;
+  font-weight:700;
+  border-radius:6px;
+  transition:all 0.15s ease;
+}
+
+.gov-action-btn.primary{
+  background: linear-gradient(90deg,#0b5df2 0%,#2b82ff 100%);
+  color:white;
+  border-color: transparent;
+}
+
+.gov-action-btn.outline{
+  background:transparent;
+}
+
+.gov-action-btn:hover{ transform:translateY(-3px); box-shadow:0 8px 18px rgba(2,6,23,0.08); }
+
+/* Government form overrides */
+.gov-form .glass-panel{
+  background: #fff !important;
+  box-shadow: none !important;
+  border-radius: 4px !important;
+  border: 1px solid #111827 !important;
+}
+
+.doc-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+.gov-form .card-header.bg-white{ background: #fff !important; border-bottom:1px solid #e5e7eb; }
+.gov-form label, .gov-form .form-label{ font-weight:700; color:#111827; }
+.gov-form .form-control, .gov-form .form-select, .gov-form textarea{ border:1px solid #d1d5db; border-radius:4px; }
+.gov-form .card-body{ padding:1rem; }
+
+.gov-form .btn-premium{ box-shadow:none; }
+.gov-form .d-flex.justify-content-end{ margin-top:1rem; }

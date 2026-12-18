@@ -1,0 +1,17 @@
+/* ============================================
+   Appointment Letter Form Styles
+   ============================================ */
+
+/* Progress Bar */
+.appointment-form-progress {
+    height: 18px;
+}
+
+/* Progress Bar Dynamic Width - handled inline due to dynamic value */
+/* .progress-bar width is set dynamically via inline style */
+
+/* Photo Preview */
+.appointment-form-photo-preview {
+    height: 50px;
+    border-radius: 4px;
+}

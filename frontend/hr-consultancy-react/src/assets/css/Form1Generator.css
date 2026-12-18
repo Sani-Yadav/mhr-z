@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+.preview-area-bg {
+    display: block;
+    text-align: center;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+#printArea {
+    display: inline-block;
+    text-align: left;
+}
+
+.a4-document-preview {
+    width: 210mm;
+    min-height: 297mm;
+    height: auto;
+    background: white;
+    padding: 10mm;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    font-family: 'Roboto', sans-serif;
+    color: black;
+    margin-bottom: 2rem;
+}
+
+.govt-double-border {
+    border: 2px solid black;
+    min-height: 100%;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.govt-double-border * {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+@media print {
+    @page { margin: 0; }
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+    
+    .a4-document-preview {
+        width: 100%;
+        min-height: 297mm;
+        padding: 10mm;
+        margin: 0;
+        box-shadow: none;
+        border: none;
+    }
+    
+    .page-break { page-break-after: always; }
+    .govt-double-border { border: 2px solid black !important; }
+    .no-print { display: none !important; }
+}
+
+/* Refactored Classes */
+.overflow-x-hidden {
+    overflow-x: hidden;
+}
+
+.sticky-panel {
+    top: 80px;
+    z-index: 10;
+}
+
+.esic-logo {
+    width: 60px;
+    height: 60px;
+    border: 1px solid black;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+.font-9pt {
+    font-size: 9pt;
+}
+
+.font-8pt {
+    font-size: 8pt;
+}
+
+.w-30 {
+    width: 30%;
+}
+
+.w-35 {
+    width: 35%;
+}
+
+.min-h-40px {
+    min-height: 40px;
+}
+
+.min-h-60px {
+    min-height: 60px;
+}
+
+.h-25px {
+    height: 25px;
+}
+
+.instructions-text {
+    font-size: 10pt;
+    line-height: 1.6;
+}
+
+.list-lower-roman {
+    list-style-type: lower-roman;
+}

@@ -1,0 +1,167 @@
+/* Reuse existing styles */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700;800&display=swap');
+
+/* Main Container */
+.form-d-container {
+    overflow-x: hidden;
+}
+
+/* Sticky Control Panel */
+.form-d-control-panel {
+    top: 80px;
+    z-index: 10;
+}
+
+/* Custom Colors */
+.text-orange {
+    color: #fd7e14;
+}
+
+.btn-orange {
+    background: #fd7e14;
+}
+
+/* Document Preview Base Styles */
+.preview-area-bg {
+    display: block;
+    text-align: center;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.print-centered-container {
+     display: inline-block;
+     text-align: left;
+}
+
+.a4-document-preview {
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    padding: 15mm;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    color: black;
+    font-family: 'Arial', sans-serif;
+}
+
+.govt-double-border {
+    border: 4px double black;
+    height: 100%;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-d-content {
+     padding: 40px;
+}
+
+.hr-black {
+    border-top: 1px solid black;
+    opacity: 1;
+    margin: 5px 0;
+}
+
+/* Editable text borders */
+.editable-text-border {
+    border: 1px dashed #ccc;
+    padding: 2px;
+}
+
+/* Form Specific Text */
+.form-title-text {
+    font-size: 13pt;
+}
+
+.form-subtitle-text {
+    font-size: 12pt;
+}
+
+.declaration-text {
+    font-size: 12pt;
+    line-height: 2.5;
+    text-align: justify;
+}
+
+.signature-name-text {
+    font-size: 14pt;
+}
+
+.signature-label-text {
+    font-size: 12pt;
+    text-transform: uppercase;
+}
+
+.signature-caption-text {
+    font-size: 11pt;
+}
+
+/* Witness Table */
+.witness-table td, .address-table td, .address-table th {
+    border-color: black !important;
+}
+
+.witness-table {
+    margin-bottom: 2rem;
+}
+
+.witness-row-height {
+    height: 35px;
+}
+
+/* Address Table */
+.address-table th {
+    font-weight: normal;
+    font-size: 11pt;
+}
+
+.address-table td {
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+.address-row-height {
+    height: 80px;
+    vertical-align: middle;
+}
+
+/* Print Styles */
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden;
+    }
+    #printArea, #printArea * {
+        visibility: visible;
+    }
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        visibility: visible;
+        display: block !important;
+        background: white;
+    }
+    .a4-document-preview {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        padding: 15mm;
+    }
+    .govt-double-border {
+        border: 3px double black !important;
+        min-height: 95vh;
+    }
+    .no-print {
+        display: none !important;
+    }
+}

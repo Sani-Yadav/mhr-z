@@ -1,0 +1,175 @@
+/* Reuse existing styles */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700;800&display=swap');
+
+/* Main Container */
+.nomination-form-container {
+    overflow-x: hidden;
+}
+
+/* Sticky Sidebar */
+.nomination-sticky-sidebar {
+    top: 80px;
+    z-index: 10;
+}
+
+/* Custom Colors */
+.text-orange {
+    color: #fd7e14;
+}
+
+.btn-orange {
+    background: #fd7e14;
+}
+
+/* Document Preview Base Styles */
+.preview-area-bg {
+    display: block;
+    text-align: center;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.print-centered-container {
+    display: inline-block;
+    text-align: left;
+}
+
+.a4-document-preview {
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    padding: 10mm 15mm;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    color: black;
+    font-family: 'Times New Roman', serif;
+}
+
+.govt-double-border {
+    border: 2px solid black;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.hr-black {
+    border-top: 1px solid black;
+    opacity: 1;
+    margin: 20px 0;
+}
+
+.form-control.border-bottom-only {
+    border: none;
+    border-bottom: 1px solid black;
+    border-radius: 0;
+    padding: 0;
+}
+
+/* Table Styles */
+table, th, td {
+    border-color: black !important;
+}
+
+.member-details-text {
+    font-size: 11pt;
+}
+
+.nomination-table-text {
+    font-size: 10pt;
+}
+
+.nomination-table-row {
+    height: 35px;
+}
+
+.family-table-text {
+    font-size: 10pt;
+}
+
+.family-table-row {
+    height: 25px;
+}
+
+.nominee-details-table {
+    font-size: 10pt;
+}
+
+.nominee-table-body-min-height {
+    height: 300px;
+}
+
+.valign-top {
+    vertical-align: top;
+}
+
+/* Text Styles */
+.small-clause-text {
+    font-size: 10pt;
+}
+
+.strike-out-text {
+    font-size: 9pt;
+}
+
+.signature-text {
+    font-size: 10pt;
+}
+
+.eps-part-text {
+    font-size: 9pt;
+}
+
+.certificate-line-height {
+    line-height: 2.5;
+}
+
+/* Spacers */
+.page-spacer-30 {
+    height: 30px;
+}
+
+/* Print Styles */
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden;
+    }
+    #printArea, #printArea * {
+        visibility: visible;
+    }
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        padding: 0;
+        margin: 0;
+        visibility: visible;
+        display: block !important;
+        background: white;
+        overflow: visible;
+    }
+    .a4-document-preview {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        max-width: 210mm;
+        padding: 10mm 15mm !important;
+        margin: 0 auto;
+        page-break-after: always;
+    }
+    .govt-double-border {
+         border: 2px solid black !important;
+         min-height: 275mm;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .page-break-before {
+        page-break-before: always;
+    }
+}

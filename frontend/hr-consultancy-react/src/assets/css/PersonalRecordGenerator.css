@@ -1,0 +1,153 @@
+/* Reuse existing styles + Record Page specifics */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700;800&display=swap');
+
+/* Main Page Container */
+.personal-record-container {
+    overflow-x: hidden;
+}
+
+/* Sticky Control Panel */
+.personal-record-control-panel {
+    top: 100px;
+    z-index: 10;
+}
+
+/* Custom Colors */
+.text-purple {
+    color: #7e22ce;
+}
+
+.btn-purple {
+    background: #7e22ce;
+}
+
+/* Document Preview Base Styles */
+.preview-area-bg {
+    display: block;
+    text-align: center;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.print-centered-container {
+    display: inline-block;
+    text-align: left;
+}
+
+.a4-document-preview {
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    padding: 15mm;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    color: black;
+}
+
+.govt-double-border {
+    border: 4px double black;
+    height: 100%;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.hr-black {
+    border-top: 1px solid black;
+    opacity: 1;
+    margin: 5px 0;
+}
+
+/* Editable text borders */
+.editable-text-border {
+    border: 1px dashed #ccc;
+    padding: 2px;
+}
+
+/* Personal Details Section */
+.personal-details-section {
+    font-size: 11pt;
+    line-height: 1.6;
+}
+
+.personal-details-label {
+    width: 150px;
+}
+
+/* Record Table */
+.record-table th {
+    background-color: transparent;
+    font-weight: bold;
+    padding: 4px;
+}
+.record-table td {
+    padding: 4px;
+}
+
+/* Table Column Widths */
+.record-col-width-25 {
+    width: 25%;
+}
+
+.record-col-width-50 {
+    width: 50%;
+}
+
+.record-row-height-30 {
+    height: 30px;
+}
+
+.record-row-height-80 {
+    height: 80px;
+}
+
+.bg-light-header td {
+    font-weight: bold;
+}
+
+/* Print Styles */
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden;
+    }
+    #printArea, #printArea * {
+        visibility: visible;
+    }
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto; /* Fit content */
+        padding: 0;
+        margin: 0;
+        visibility: visible;
+        display: block !important;
+        background: white;
+        overflow: visible;
+    }
+    .a4-document-preview {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        max-width: 210mm;
+        padding: 0 !important;
+        margin: 0 auto;
+        height: auto; /* Allow auto height for print */
+    }
+    .govt-double-border {
+        padding: 15px !important;
+        border: 2px double black !important;
+        height: auto !important; /* Allow growing */
+        min-height: 290mm; /* Ensure full page feel */
+    }
+    .no-print {
+        display: none !important;
+    }
+    .record-table th, .record-table td {
+        border: 1px solid black !important;
+    }
+}

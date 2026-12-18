@@ -1,0 +1,10 @@
+django==4.2.7
+djangorestframework
+django-cors-headers
+djangorestframework-simplejwt
+whitenoise
+gunicorn
+psycopg2-binary
+Pillow
+dj-database-url
+python-dotenv

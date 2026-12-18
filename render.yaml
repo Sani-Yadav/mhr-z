@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: mhc-hrm-system
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "cd backend && gunicorn myproject.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.0
+      - key: DEBUG
+        value: "false"

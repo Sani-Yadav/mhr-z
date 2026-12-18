@@ -1,0 +1,101 @@
+/* Reuse existing styles + Page 2 specifics */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700;800&display=swap');
+
+/* Main Page Container */
+.appt-letter-page2-container {
+    overflow-x: hidden;
+}
+
+/* Sticky Control Panel */
+.appt-letter-control-panel {
+    top: 100px;
+    z-index: 10;
+}
+
+/* Document Preview Base Styles */
+.preview-area-bg {
+    justify-content: center;
+    overflow-x: auto;
+}
+
+.a4-document-preview {
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    padding: 15mm;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    color: black;
+}
+
+.govt-double-border {
+    border: 4px double black;
+    height: 100%;
+    padding: 25px;
+}
+
+/* Editable text borders */
+.editable-text-border {
+    border: 1px dashed #ccc;
+    padding: 2px;
+}
+
+/* Salary Table */
+.salary-table th, .salary-table td {
+    padding: 8px;
+    vertical-align: middle;
+    font-size: 11pt;
+}
+
+.salary-table-col-width {
+    width: 25%;
+}
+
+/* Signature Block */
+.signature-block {
+    margin-top: 60px;
+}
+
+/* Print Styles */
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden;
+    }
+    #printArea, #printArea * {
+        visibility: visible;
+    }
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        padding: 0;
+        margin: 0;
+        visibility: visible;
+        display: block !important;
+        background: white;
+        overflow: visible;
+    }
+    .a4-document-preview {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        max-width: 210mm;
+        padding: 0 !important;
+        margin: 0 auto;
+    }
+    .govt-double-border {
+        padding: 15px !important;
+        border: 2px double black !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .salary-table th, .salary-table td {
+        border: 1px solid black !important;
+    }
+}
